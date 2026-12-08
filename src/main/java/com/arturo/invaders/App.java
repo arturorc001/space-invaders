@@ -1,34 +1,37 @@
 package com.arturo.invaders;
 
+import com.arturo.invaders.domain.Game;
+import com.arturo.invaders.domain.GameConfig;
+import com.arturo.invaders.domain.InputState;
+import com.arturo.invaders.ui.GameLoop;
+import com.arturo.invaders.ui.Renderer;
+import com.arturo.invaders.ui.SpriteAtlas;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class App extends Application {
 
-    private static final double WIDTH = 800;
-    private static final double HEIGHT = 600;
+    private static final double DT = 1.0 / 60;
 
     @Override
     public void start(Stage stage) {
-        Canvas canvas = new Canvas(WIDTH, HEIGHT);
-        GraphicsContext g = canvas.getGraphicsContext2D();
-        g.setFill(Color.BLACK);
-        g.fillRect(0, 0, WIDTH, HEIGHT);
-        g.setFill(Color.LIMEGREEN);
-        g.fillText("Space Invaders", 20, 30);
+        GameConfig config = GameConfig.defaults();
+        Canvas canvas = new Canvas(config.width(), config.height());
+
+        Game game = new Game(config, new SeededRandomSource(System.nanoTime()), 0);
+        Renderer renderer = new Renderer(canvas, config, new SpriteAtlas());
+        GameLoop loop = new GameLoop(() -> game.update(DT, InputState.NONE), () -> renderer.render(game));
 
         stage.setTitle("Space Invaders");
         stage.setScene(new Scene(new StackPane(canvas)));
         stage.show();
+        loop.start();
     }
 
     public static void main(String[] args) {
         launch(args);
     }
 }
-

@@ -8,15 +8,15 @@ Formato: `- [ ] ID [P] [Historia] Descripción con ruta`. `[P]` = paralelizable 
 
 ## Fase 1 - Setup
 
-- [ ] T001 Crear `pom.xml` (Java 21, JavaFX 21 controls+media con `javafx-maven-plugin`, JUnit 5, AssertJ, ArchUnit, JaCoCo con umbral 0.85 solo en `com.spaceinvaders.domain`) y `main/App.java` que abre una ventana JavaFX vacía en español ("Space Invaders")
-- [ ] T002 [P] Crear `main/domain/GameConfig.java` (record con todos los valores de equilibrio de data-model.md: cooldown 0.35, maxPlayerBullets 3, rows 4, cols 7, dropStep 24, lives 3, invulnerability 2.0, rowPoints {10,20,30,40}, waveBonus 100, maxSpeedFactor 3.0, waveSpeedIncrease 0.10; validación >0 y `rowPoints.length == rows`; método `defaults()`) y `test/architecture/ArchitectureTest.java` (ArchUnit: `domain` no depende de `javafx..`, `ui..`, `audio..`, `persistence..` ni usa `System.currentTimeMillis/nanoTime`, `Instant.now`, `LocalDateTime.now`)
-- [ ] T003 [P] Crear `src/main/resources/sprites/` con sprites provisionales (PNG de rectángulos de color, nombres kebab-case: `player.png`, `alien-row-0.png`…`alien-row-3.png`, `bullet-player.png`, `bullet-enemy.png`) y `CREDITS.md` en la raíz (tabla asset/autor/licencia)
+- [X] T001 Crear `pom.xml` (Java 21, JavaFX 21 controls+media con `javafx-maven-plugin`, JUnit 5, AssertJ, ArchUnit, JaCoCo con umbral 0.85 solo en `com.spaceinvaders.domain`) y `main/App.java` que abre una ventana JavaFX vacía en español ("Space Invaders")
+- [X] T002 [P] Crear `main/domain/GameConfig.java` (record con todos los valores de equilibrio de data-model.md: cooldown 0.35, maxPlayerBullets 3, rows 4, cols 7, dropStep 24, lives 3, invulnerability 2.0, rowPoints {10,20,30,40}, waveBonus 100, maxSpeedFactor 3.0, waveSpeedIncrease 0.10; validación >0 y `rowPoints.length == rows`; método `defaults()`) y `test/architecture/ArchitectureTest.java` (ArchUnit: `domain` no depende de `javafx..`, `ui..`, `audio..`, `persistence..` ni usa `System.currentTimeMillis/nanoTime`, `Instant.now`, `LocalDateTime.now`)
+- [X] T003 [P] Crear `src/main/resources/sprites/` con sprites provisionales (PNG de rectángulos de color, nombres kebab-case: `player.png`, `alien-row-0.png`…`alien-row-3.png`, `bullet-player.png`, `bullet-enemy.png`) y `CREDITS.md` en la raíz (tabla asset/autor/licencia)
 
 ## Fase 2 - Fundacional (bloquea todas las historias)
 
-- [ ] T004 Crear `main/ui/GameLoop.java` (`AnimationTimer` con acumulador, paso fijo 1/60 s, tope de 0.25 s por frame; la lógica de acumulación en un método puro sin JavaFX, p. ej. `int stepsFor(long deltaNanos)`) y `test/ui/GameLoopAccumulatorTest.java` (frames largos, cortos y tope)
-- [ ] T005 Crear en `main/domain/`: `Game.java` (`update(dt, InputState)`, getters del contrato domain-api.md, `drainEvents()`), `GameState.java` (MENU, PLAYING, PAUSED, GAME_OVER), `InputState.java` (record), `GameEvent.java` (sealed interface + records `ShotFired`, `AlienHit`, `PlayerHit`, `WaveCleared`, `GameOver`), `RandomSource.java`; y `test/domain/SequenceRandomSource.java` (implementación determinista para tests)
-- [ ] T006 [P] Crear `main/ui/Renderer.java` (limpia el Canvas, `setImageSmoothing(false)`, escala entera, dibuja fondo) y `main/ui/SpriteAtlas.java` (carga de sprites de T003); conectar `App` → `GameLoop` → `Renderer`
+- [X] T004 Crear `main/ui/GameLoop.java` (`AnimationTimer` con acumulador, paso fijo 1/60 s, tope de 0.25 s por frame; la lógica de acumulación en un método puro sin JavaFX, p. ej. `int stepsFor(long deltaNanos)`) y `test/ui/GameLoopAccumulatorTest.java` (frames largos, cortos y tope)
+- [X] T005 Crear en `main/domain/`: `Game.java` (`update(dt, InputState)`, getters del contrato domain-api.md, `drainEvents()`), `GameState.java` (MENU, PLAYING, PAUSED, GAME_OVER), `InputState.java` (record), `GameEvent.java` (sealed interface + records `ShotFired`, `AlienHit`, `PlayerHit`, `WaveCleared`, `GameOver`), `RandomSource.java`; y `test/domain/SequenceRandomSource.java` (implementación determinista para tests)
+- [X] T006 [P] Crear `main/ui/Renderer.java` (limpia el Canvas, `setImageSmoothing(false)`, escala entera, dibuja fondo) y `main/ui/SpriteAtlas.java` (carga de sprites de T003); conectar `App` → `GameLoop` → `Renderer`
 
 **Checkpoint**: ventana con bucle fijo y fondo; `mvn verify` pasa.
 
