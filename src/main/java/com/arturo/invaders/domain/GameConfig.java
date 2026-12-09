@@ -35,7 +35,8 @@ public record GameConfig(
         double invulnerability,
         List<Integer> rowPoints,
         int waveBonus,
-        double explosionDuration) {
+        double explosionDuration,
+        double waveBannerDuration) {
 
     public GameConfig {
         requirePositive(width, "width");
@@ -66,6 +67,7 @@ public record GameConfig(
         requirePositive(invulnerability, "invulnerability");
         requirePositive(waveBonus, "waveBonus");
         requirePositive(explosionDuration, "explosionDuration");
+        requirePositive(waveBannerDuration, "waveBannerDuration");
         rowPoints = List.copyOf(rowPoints);
         if (rowPoints.size() != rows) {
             throw new IllegalArgumentException("rowPoints debe tener " + rows + " valores");
@@ -82,7 +84,7 @@ public record GameConfig(
                 40, 3.0, 0.10, 24,
                 3, 2.0,
                 List.of(10, 20, 30, 40), 100,
-                0.4);
+                0.4, 1.5);
     }
 
     private static void requirePositive(double value, String name) {

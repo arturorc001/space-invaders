@@ -24,60 +24,60 @@ Formato: `- [ ] ID [P] [Historia] Descripción con ruta`. `[P]` = paralelizable 
 
 **Objetivo**: mover la nave (teclado/ratón) y disparar con cooldown. **Prueba independiente**: sin enemigos se mueve y dispara (spec H1).
 
-- [ ] T007 [US1] Test (rojo) en `test/domain/PlayerTest.java` y `test/domain/GameShootingTest.java`: la nave no sale del área (FR-002); cooldown de 350 ms (FR-003); máximo 3 balas propias; la bala desaparece al salir por arriba; teclado y ratón (`targetX`) dan el mismo resultado; el cooldown no avanza en PAUSED
-- [ ] T008 [US1] Crear `main/domain/Player.java` (x, y, lives, invulnerableRemaining, cooldownRemaining; invariante `0 ≤ x ≤ width − w`) y `main/domain/Bullet.java` (owner PLAYER/ENEMY, x, y, vy, active); integrar en `Game.update` (movimiento, disparo, balas con eliminación por lotes, evento `ShotFired`)
-- [ ] T009 [P] [US1] Crear `main/ui/InputHandler.java` (←/→, A/D, ratón X, espacio/clic → `InputState`; gana la última entrada, sin saltos) y dibujar la nave y balas en `Renderer.java`
+- [X] T007 [US1] Test (rojo) en `test/domain/PlayerTest.java` y `test/domain/GameShootingTest.java`: la nave no sale del área (FR-002); cooldown de 350 ms (FR-003); máximo 3 balas propias; la bala desaparece al salir por arriba; teclado y ratón (`targetX`) dan el mismo resultado; el cooldown no avanza en PAUSED
+- [X] T008 [US1] Crear `main/domain/Player.java` (x, y, lives, invulnerableRemaining, cooldownRemaining; invariante `0 ≤ x ≤ width − w`) y `main/domain/Bullet.java` (owner PLAYER/ENEMY, x, y, vy, active); integrar en `Game.update` (movimiento, disparo, balas con eliminación por lotes, evento `ShotFired`)
+- [X] T009 [P] [US1] Crear `main/ui/InputHandler.java` (←/→, A/D, ratón X, espacio/clic → `InputState`; gana la última entrada, sin saltos) y dibujar la nave y balas en `Renderer.java`
 
 ## Fase 4 - Historia 2: Formación de ovnis (P1)
 
 **Prueba independiente**: la formación se comporta sin intervención (spec H2). Depende de US1 (Game/Renderer).
 
-- [ ] T010 [US2] Test (rojo) en `test/domain/FormationTest.java`: ida y vuelta, descenso de 24 px (`dropStep`) al tocar borde e inversión de dirección, velocidad según vivos hasta 3× (FR-005), un único ovni = velocidad máxima sin errores
-- [ ] T011 [US2] Crear `main/domain/Formation.java` y `main/domain/Alien.java` (4×7 de `GameConfig`, fila, col, x, y, alive) e integrar en `Game.update`
-- [ ] T012 [P] [US2] Dibujar los ovnis por fila en `main/ui/Renderer.java`
+- [X] T010 [US2] Test (rojo) en `test/domain/FormationTest.java`: ida y vuelta, descenso de 24 px (`dropStep`) al tocar borde e inversión de dirección, velocidad según vivos hasta 3× (FR-005), un único ovni = velocidad máxima sin errores
+- [X] T011 [US2] Crear `main/domain/Formation.java` y `main/domain/Alien.java` (4×7 de `GameConfig`, fila, col, x, y, alive) e integrar en `Game.update`
+- [X] T012 [P] [US2] Dibujar los ovnis por fila en `main/ui/Renderer.java`
 
 ## Fase 5 - Historia 3: Colisión y puntos (P1)
 
 **Prueba independiente**: una bala destruye un ovni, suma puntos y explota (spec H3).
 
-- [ ] T013 [US3] Test (rojo) en `test/domain/CollisionServiceTest.java` y `test/domain/ScoreServiceTest.java`: AABB (borde tocando/no tocando), puntos 10/20/30/40 de abajo a arriba, una bala destruye solo un ovni (sin doble conteo), bala jugador y bala enemiga se ignoran
-- [ ] T014 [US3] Crear `main/domain/CollisionService.java` y `main/domain/ScoreService.java`; emitir evento `AlienHit` (ALIEN_HIT) y crear `Explosion` en `Game.update`
-- [ ] T015 [P] [US3] Crear `main/domain/Explosion.java` y animación de explosión (3 frames, ~0.4 s, sin destellos >3 Hz) y HUD de puntuación de 10 dígitos en `main/ui/Renderer.java`
+- [X] T013 [US3] Test (rojo) en `test/domain/CollisionServiceTest.java` y `test/domain/ScoreServiceTest.java`: AABB (borde tocando/no tocando), puntos 10/20/30/40 de abajo a arriba, una bala destruye solo un ovni (sin doble conteo), bala jugador y bala enemiga se ignoran
+- [X] T014 [US3] Crear `main/domain/CollisionService.java` y `main/domain/ScoreService.java`; emitir evento `AlienHit` (ALIEN_HIT) y crear `Explosion` en `Game.update`
+- [X] T015 [P] [US3] Crear `main/domain/Explosion.java` y animación de explosión (3 frames, ~0.4 s, sin destellos >3 Hz) y HUD de puntuación de 10 dígitos en `main/ui/Renderer.java`
 
 ## Fase 6 - Historia 4: Enemigos y vidas (P1)
 
 **Prueba independiente**: los ovnis disparan, la nave pierde vidas y queda invulnerable (spec H4).
 
-- [ ] T016 [US4] Test (rojo) en `test/domain/EnemyFireTest.java` y `test/domain/LivesTest.java` con `SequenceRandomSource`: disparos solo desde el ovni más bajo de cada columna; impacto resta una vida; 2 s de invulnerabilidad (FR-009/010); sin pérdida durante invulnerabilidad y sí al terminar; pausa congela el temporizador
-- [ ] T017 [US4] Implementar en `main/domain/Game.java` y `Player.java` los disparos enemigos (vía `RandomSource`, `enemyFireInterval` de `GameConfig`), impacto en la nave, invulnerabilidad y evento `PlayerHit`
-- [ ] T018 [P] [US4] HUD de vidas y parpadeo de la nave invulnerable (≤ 2.5 Hz) en `main/ui/Renderer.java`
+- [X] T016 [US4] Test (rojo) en `test/domain/EnemyFireTest.java` y `test/domain/LivesTest.java` con `SequenceRandomSource`: disparos solo desde el ovni más bajo de cada columna; impacto resta una vida; 2 s de invulnerabilidad (FR-009/010); sin pérdida durante invulnerabilidad y sí al terminar; pausa congela el temporizador
+- [X] T017 [US4] Implementar en `main/domain/Game.java` y `Player.java` los disparos enemigos (vía `RandomSource`, `enemyFireInterval` de `GameConfig`), impacto en la nave, invulnerabilidad y evento `PlayerHit`
+- [X] T018 [P] [US4] HUD de vidas y parpadeo de la nave invulnerable (≤ 2.5 Hz) en `main/ui/Renderer.java`
 
 ## Fase 7 - Historia 5: Fin de partida y oleadas (P2)
 
 **Prueba independiente**: partida ganable y perdible (spec H5).
 
-- [ ] T019 [US5] Test (rojo) en `test/domain/WaveServiceTest.java` y `test/domain/GameOverTest.java`: GAME_OVER por vidas 0 y por invasión (ovni a la altura de la nave); oleada+1 con ×1.1 de velocidad conservando puntos y vidas; bonus +100 solo sin perder vidas; vidas 0 y último ovni en el mismo tick ⇒ GAME_OVER
-- [ ] T020 [US5] Crear `main/domain/WaveService.java` (`speedMultiplier(wave) = 1.1^(wave−1)`, construcción de formación) y las transiciones de `GameState`/`WaveCleared`/`GameOver` en `Game.java`
-- [ ] T021 [P] [US5] Pantallas "Fin de partida" y "¡Oleada superada!" (textos en español) en `main/ui/Renderer.java`
+- [X] T019 [US5] Test (rojo) en `test/domain/WaveServiceTest.java` y `test/domain/GameOverTest.java`: GAME_OVER por vidas 0 y por invasión (ovni a la altura de la nave); oleada+1 con ×1.1 de velocidad conservando puntos y vidas; bonus +100 solo sin perder vidas; vidas 0 y último ovni en el mismo tick ⇒ GAME_OVER
+- [X] T020 [US5] Crear `main/domain/WaveService.java` (`speedMultiplier(wave) = 1.1^(wave−1)`, construcción de formación) y las transiciones de `GameState`/`WaveCleared`/`GameOver` en `Game.java`
+- [X] T021 [P] [US5] Pantallas "Fin de partida" y "¡Oleada superada!" (textos en español) en `main/ui/Renderer.java`
 
 ## Fase 8 - Historia 6: Pulido visual y sonoro (P2)
 
 **Prueba independiente**: HUD, animaciones y sonidos de disparo/explosión/vida (spec H6).
 
-- [ ] T022 [US6] Sustituir sprites provisionales por reales (registrar licencias en `CREDITS.md`), propulsor animado y parallax de 2 capas de estrellas en `main/ui/Renderer.java` y `SpriteAtlas.java`; crear `main/audio/SoundPlayer.java` (`AudioClip` precargados en `src/main/resources/sounds/` kebab-case, mute con tecla M) y enlazar `GameEvent` → sonido en `ui/GameLoop.java`
+- [X] T022 [US6] Sustituir sprites provisionales por reales (registrar licencias en `CREDITS.md`), propulsor animado y parallax de 2 capas de estrellas en `main/ui/Renderer.java` y `SpriteAtlas.java`; crear `main/audio/SoundPlayer.java` (`AudioClip` precargados en `src/main/resources/sounds/` kebab-case, mute con tecla M) y enlazar `GameEvent` → sonido en `ui/GameLoop.java`
 
 ## Fase 9 - Historia 7: Menú, pausa y récord (P3)
 
 **Prueba independiente**: menú → jugar → pausa → récord persistente (spec H7).
 
-- [ ] T023 [US7] Test (rojo) `test/persistence/HighScoreStoreTest.java` (`@TempDir`: ausente, corrupto, negativo ⇒ 0; guardar/recargar; solo guarda si supera) según contracts/persistence-format.md; crear `main/persistence/HighScoreStore.java`; menú ("Jugar"), pausa (P/Esc, siempre disponible) y actualización del récord en `Game.java`, `ui/InputHandler.java`, `ui/Renderer.java` y `App.java`
+- [X] T023 [US7] Test (rojo) `test/persistence/HighScoreStoreTest.java` (`@TempDir`: ausente, corrupto, negativo ⇒ 0; guardar/recargar; solo guarda si supera) según contracts/persistence-format.md; crear `main/persistence/HighScoreStore.java`; menú ("Jugar"), pausa (P/Esc, siempre disponible) y actualización del récord en `Game.java`, `ui/InputHandler.java`, `ui/Renderer.java` y `App.java`
 
 ## Fase 10 - Cierre
 
-- [ ] T024 Test de determinismo `test/domain/DeterminismTest.java` (misma semilla + mismas entradas ⇒ misma puntuación y estado final, SC-005) y verificar cobertura JaCoCo ≥ 85 % en `domain` con `mvn verify`
-- [ ] T025 [P] Medir rendimiento: 60 FPS estables durante una oleada y revisar `Renderer`/`Game` para evitar asignaciones por frame (constitución §5)
-- [ ] T026 [P] Crear `README.md` (requisitos, `mvn verify`, `mvn javafx:run`, controles, créditos)
-- [ ] T027 Perfil Maven `package` con `jpackage` (`--add-modules javafx.controls,javafx.media`, salida `target/dist`) y verificar el empaquetado
+- [X] T024 Test de determinismo `test/domain/DeterminismTest.java` (misma semilla + mismas entradas ⇒ misma puntuación y estado final, SC-005) y verificar cobertura JaCoCo ≥ 85 % en `domain` con `mvn verify`
+- [X] T025 [P] Medir rendimiento: 60 FPS estables durante una oleada y revisar `Renderer`/`Game` para evitar asignaciones por frame (constitución §5)
+- [X] T026 [P] Crear `README.md` (requisitos, `mvn verify`, `mvn javafx:run`, controles, créditos)
+- [X] T027 Perfil Maven `package` con `jpackage` (`--add-modules javafx.controls,javafx.media`, salida `target/dist`) y verificar el empaquetado
 - [ ] T028 Partida de aceptación manual siguiendo `specs/001-juego-base/quickstart.md` (oleada ganable y perdible, récord persistente, sin destellos >3 Hz)
 
 ## Dependencias

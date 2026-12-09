@@ -17,7 +17,7 @@ class GameConfigTest {
                 d.enemyFireInterval(), d.rows(), d.cols(), d.alienWidth(), d.alienHeight(),
                 d.alienSpacingX(), d.alienSpacingY(), d.formationTop(), d.formationBaseSpeed(),
                 d.maxSpeedFactor(), d.waveSpeedIncrease(), d.dropStep(), d.lives(), d.invulnerability(),
-                rowPoints, d.waveBonus(), d.explosionDuration());
+                rowPoints, d.waveBonus(), d.explosionDuration(), d.waveBannerDuration());
     }
 
     @Test

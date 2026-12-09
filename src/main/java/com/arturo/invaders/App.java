@@ -1,9 +1,12 @@
 package com.arturo.invaders;
 
+import com.arturo.invaders.audio.SoundPlayer;
 import com.arturo.invaders.domain.Game;
 import com.arturo.invaders.domain.GameConfig;
-import com.arturo.invaders.domain.InputState;
+import com.arturo.invaders.domain.GameEvent;
+import com.arturo.invaders.persistence.HighScoreStore;
 import com.arturo.invaders.ui.GameLoop;
+import com.arturo.invaders.ui.InputHandler;
 import com.arturo.invaders.ui.Renderer;
 import com.arturo.invaders.ui.SpriteAtlas;
 import javafx.application.Application;
@@ -21,14 +24,31 @@ public class App extends Application {
         GameConfig config = GameConfig.defaults();
         Canvas canvas = new Canvas(config.width(), config.height());
 
-        Game game = new Game(config, new SeededRandomSource(System.nanoTime()), 0);
+        HighScoreStore store = new HighScoreStore(HighScoreStore.defaultPath());
+        Game game = new Game(config, new SeededRandomSource(System.nanoTime()), store.load());
         Renderer renderer = new Renderer(canvas, config, new SpriteAtlas());
-        GameLoop loop = new GameLoop(() -> game.update(DT, InputState.NONE), () -> renderer.render(game));
+        Scene scene = new Scene(new StackPane(canvas));
+        InputHandler input = new InputHandler(scene, canvas, config);
+        SoundPlayer sounds = new SoundPlayer();
+        GameLoop loop = new GameLoop(() -> step(game, input, sounds, store), () -> renderer.render(game));
 
         stage.setTitle("Space Invaders");
-        stage.setScene(new Scene(new StackPane(canvas)));
+        stage.setScene(scene);
         stage.show();
         loop.start();
+    }
+
+    private static void step(Game game, InputHandler input, SoundPlayer sounds, HighScoreStore store) {
+        if (input.consumeMute()) {
+            sounds.toggleMute();
+        }
+        game.update(DT, input.poll());
+        for (GameEvent event : game.drainEvents()) {
+            sounds.play(event);
+            if (event instanceof GameEvent.GameOver) {
+                store.save(game.highScore());
+            }
+        }
     }
 
     public static void main(String[] args) {
